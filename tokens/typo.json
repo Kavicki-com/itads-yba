@@ -1,0 +1,52 @@
+{
+    "typo": {
+        "family": {
+            "title": {
+                "value": "Montserrat"
+            },
+            "body": {
+                "value": "Inter"
+            }
+        },
+        "weight": {
+            "light": {
+                "value": "Light"
+            },
+            "regular": {
+                "value": "Regular"
+            },
+            "medium": {
+                "value": "Medium"
+            },
+            "bold": {
+                "value": "Bold"
+            }
+        },
+        "size": {
+            "s": {
+                "value": "8px"
+            },
+            "sm": {
+                "value": "12px"
+            },
+            "m": {
+                "value": "14px"
+            },
+            "ms": {
+                "value": "16px"
+            },
+            "ml": {
+                "value": "20px"
+            },
+            "l": {
+                "value": "24px"
+            },
+            "xl": {
+                "value": "28px"
+            },
+            "2xl": {
+                "value": "32px"
+            }
+        }
+    }
+}
