@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Platform } from 'react-native';
 import styled from 'styled-components/native';
 import { Checkbox } from './Checkbox';
 
@@ -52,7 +53,7 @@ export const CheckboxGroup = ({
     };
 
     return (
-        <GroupContainer $direction={direction} accessibilityRole="group">
+        <GroupContainer $direction={direction} accessibilityRole={Platform.OS === 'web' ? 'group' as any : undefined}>
             {options.map((option) => (
                 <Checkbox
                     key={option.value}

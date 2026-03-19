@@ -1,0 +1,1 @@
+(self.webpackChunkitads_yba=self.webpackChunkitads_yba||[]).push([[2626],{"./src/theme/styled.d.ts"(__unused_webpack_module,__unused_webpack_exports,__webpack_require__){__webpack_require__("./node_modules/styled-components/native/dist/styled-components.native.esm.js")}}]);

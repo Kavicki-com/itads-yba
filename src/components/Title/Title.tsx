@@ -8,9 +8,9 @@
 import React, { useMemo } from 'react';
 import { Text as RNText, StyleSheet, type TextProps as RNTextProps } from 'react-native';
 import { useTheme } from 'styled-components/native';
-import { textStyles, type DisplayVariant, type TitleVariant } from '../../theme/textStyles';
+import { textStyles, type TextStyleVariant } from '../../theme/textStyles';
 
-export type TitleComponentVariant = DisplayVariant | TitleVariant;
+export type TitleComponentVariant = TextStyleVariant;
 
 export interface TitleProps extends RNTextProps {
     variant?: TitleComponentVariant;

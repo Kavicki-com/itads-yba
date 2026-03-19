@@ -28,7 +28,7 @@ export interface SelectProps {
 }
 
 // Reuse similar structure to TextInput to maintain visual consistency
-const Container = styled.View`
+const Container = styled(View)`
     width: 100%;
     gap: ${(props: any) => props.theme.spacing.gap.xs}px;
     z-index: 10;
@@ -170,7 +170,7 @@ export const Select = ({
     const triggerIconColor = disabled ? theme.colors.content.disable : theme.colors.content.dark;
 
     return (
-        <Container ref={containerRef}>
+        <Container ref={containerRef as any}>
             {label && (
                 <Title variant="title/xs" color="dark">
                     {label}

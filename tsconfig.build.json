@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "declaration": true,
+    "sourceMap": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-native",
+    "types": ["node", "react", "react-native"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "tokens/**/*.ts"],
+  "exclude": [
+    "src/**/*.stories.tsx",
+    "src/**/*.test.tsx",
+    "src/**/*.spec.tsx",
+    ".storybook",
+    ".storybook-web",
+    "app",
+    "node_modules",
+    "dist"
+  ]
+}
