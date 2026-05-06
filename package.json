@@ -12,7 +12,7 @@
     "lint": "expo lint",
     "storybook": "STORYBOOK_ENABLED=true expo start",
     "storybook:web": "storybook dev -p 6006 --config-dir .storybook-web",
-    "build": "powershell -Command \"Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue\" && npx tsc -p tsconfig.build.json",
+    "build": "powershell -Command \"Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue; exit 0\" && npx tsc -p tsconfig.build.json",
     "prepack": "npm run build",
     "build-storybook": "storybook build --config-dir .storybook-web"
   },
