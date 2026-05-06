@@ -24,6 +24,7 @@ export { HorizontalCard, type HorizontalCardProps } from './HorizontalCard';
 export { CardSelector, type CardSelectorProps, type CardSelectorOption } from './CardSelector';
 export { Topbar, type TopbarProps, type TopbarVariant } from './Topbar';
 export * from './OrderSummaryCard';
+export * from './Breadcrumb';
 export * from './CreditCard';
 export * from './QRCode';
 export * from './PaymentCard';
@@ -32,11 +33,24 @@ export * from './OrderCard';
 export * from './Carousel';
 export * from './PostCard';
 export * from './Avatar';
+export * from './Chip';
+export * from './ChipFilter';
+export * from './ChipGroup';
+export * from './Image';
 export * from './ImageUploader';
 export * from './ProductCard';
 export * from './MarketerProfileCard';
 export * from './BottomNavbar';
 export * from './ChatMessage';
+export * from './DotsIndicator';
+export * from './Icons';
+export * from './Rating';
+export * from './RatingStar';
+export * from './SearchInput';
+export * from './Select';
+export * from './Tabs';
+export * from './TextInput';
+export * from './Toast';
 
 
 

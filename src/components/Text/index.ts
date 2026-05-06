@@ -1,1 +1,1 @@
-export { Text, type TextProps } from './Text';
+export { Text, type TextComponentVariant, type TextProps } from './Text';

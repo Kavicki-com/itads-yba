@@ -22,6 +22,9 @@ export interface OrderCardProps {
     orderPrice: string;
     /** Current status of the order */
     status?: OrderStatus;
+    /** Override label for the status chip (defaults to StatusTag's per-variant default).
+     *  Use for non-default labels like "Recebido" / "Em rota" etc. */
+    statusLabel?: string;
     /** Callback when accepting a pending order */
     onAccept?: () => void;
     /** Callback when rejecting a pending order */
@@ -91,6 +94,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({
     orderDetails,
     orderPrice,
     status = 'pending',
+    statusLabel,
     onAccept,
     onReject,
     onViewDetails,
@@ -110,7 +114,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({
                     <Label>{orderId}</Label>
                     <Value>{customerName}</Value>
                 </InfoGroup>
-                <StatusTag status={statusMap[status]} />
+                <StatusTag label={statusLabel} status={statusMap[status]} />
             </Header>
 
             <Section>

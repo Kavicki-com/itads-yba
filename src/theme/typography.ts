@@ -14,6 +14,29 @@ export const fontFamilies = {
     body: 'Inter',
 } as const;
 
+// D5.10: weight-specific PostScript names. The mobile app loads
+// Inter_300Light/400Regular/500Medium/700Bold and Montserrat_*
+// via @expo-google-fonts; the bare 'Montserrat' / 'Inter' aliases
+// in App.tsx pin to a single weight, so on Expo Web a style that
+// only sets fontFamily: 'Montserrat' + fontWeight: 500 silently
+// renders as the aliased weight (700) regardless of fontWeight.
+// Use these per-weight names so each variant binds to the
+// correctly-loaded font face.
+export const fontFamilyByWeight = {
+    title: {
+        light: 'Montserrat_300Light',
+        regular: 'Montserrat_400Regular',
+        medium: 'Montserrat_500Medium',
+        bold: 'Montserrat_700Bold',
+    },
+    body: {
+        light: 'Inter_300Light',
+        regular: 'Inter_400Regular',
+        medium: 'Inter_500Medium',
+        bold: 'Inter_700Bold',
+    },
+} as const;
+
 // ─── Font Weights ────────────────────────────────────────
 // Values are strings for React Native fontWeight compatibility
 

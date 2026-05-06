@@ -5,24 +5,24 @@
  * Built using the primitive typography tokens (families, weights, sizes).
  */
 
-import { fontFamilies, fontSizes, fontWeights } from './typography';
+import { fontFamilyByWeight, fontSizes, fontWeights } from './typography';
 
 export const textStyles = {
     // ---------------------------------------------------------
     // DISPLAY (Montserrat, Bold) - Para números hero, banners
     // ---------------------------------------------------------
     'display/l': {
-        fontFamily: fontFamilies.title,
+        fontFamily: fontFamilyByWeight.title.bold,
         fontSize: fontSizes['2xl'], // 32
         fontWeight: fontWeights.bold,
     },
     'display/m': {
-        fontFamily: fontFamilies.title,
+        fontFamily: fontFamilyByWeight.title.bold,
         fontSize: fontSizes.xl, // 28
         fontWeight: fontWeights.bold,
     },
     'display/s': {
-        fontFamily: fontFamilies.title,
+        fontFamily: fontFamilyByWeight.title.bold,
         fontSize: fontSizes.l, // 24
         fontWeight: fontWeights.bold,
     },
@@ -31,22 +31,22 @@ export const textStyles = {
     // TITLE (Montserrat, Bold) - Para cabeçalhos de seções
     // ---------------------------------------------------------
     'title/l': {
-        fontFamily: fontFamilies.title,
+        fontFamily: fontFamilyByWeight.title.bold,
         fontSize: fontSizes.l, // 24
         fontWeight: fontWeights.bold,
     },
     'title/m': {
-        fontFamily: fontFamilies.title,
+        fontFamily: fontFamilyByWeight.title.bold,
         fontSize: fontSizes.ml, // 20
         fontWeight: fontWeights.bold,
     },
     'title/s': {
-        fontFamily: fontFamilies.title,
+        fontFamily: fontFamilyByWeight.title.bold,
         fontSize: fontSizes.ms, // 16
         fontWeight: fontWeights.bold,
     },
     'title/xs': {
-        fontFamily: fontFamilies.title,
+        fontFamily: fontFamilyByWeight.title.bold,
         fontSize: fontSizes.m, // 14
         fontWeight: fontWeights.bold,
     },
@@ -55,17 +55,17 @@ export const textStyles = {
     // SUBTITLE (Inter, Medium) - Para apoio de títulos
     // ---------------------------------------------------------
     'subtitle/l': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.medium,
         fontSize: fontSizes.l, // 24
         fontWeight: fontWeights.medium,
     },
     'subtitle/m': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.medium,
         fontSize: fontSizes.ml, // 20
         fontWeight: fontWeights.medium,
     },
     'subtitle/s': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.medium,
         fontSize: fontSizes.ms, // 16
         fontWeight: fontWeights.medium,
     },
@@ -74,32 +74,32 @@ export const textStyles = {
     // BODY (Inter, Regular & Bold) - Para textos longos e descrições
     // ---------------------------------------------------------
     'body/l': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.regular,
         fontSize: fontSizes.ms, // 16
         fontWeight: fontWeights.regular,
     },
     'body/l-bold': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.bold,
         fontSize: fontSizes.ms, // 16
         fontWeight: fontWeights.bold,
     },
     'body/m': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.regular,
         fontSize: fontSizes.m, // 14
         fontWeight: fontWeights.regular,
     },
     'body/m-bold': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.bold,
         fontSize: fontSizes.m, // 14
         fontWeight: fontWeights.bold,
     },
     'body/s': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.regular,
         fontSize: fontSizes.sm, // 12
         fontWeight: fontWeights.regular,
     },
     'body/s-bold': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.bold,
         fontSize: fontSizes.sm, // 12
         fontWeight: fontWeights.bold,
     },
@@ -108,17 +108,17 @@ export const textStyles = {
     // LABEL (Inter, Medium) - Para botões, inputs, tags
     // ---------------------------------------------------------
     'label/l': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.medium,
         fontSize: fontSizes.ms, // 16
         fontWeight: fontWeights.medium,
     },
     'label/m': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.medium,
         fontSize: fontSizes.m, // 14
         fontWeight: fontWeights.medium,
     },
     'label/s': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.medium,
         fontSize: fontSizes.sm, // 12
         fontWeight: fontWeights.medium,
     },
@@ -127,17 +127,17 @@ export const textStyles = {
     // CAPTION (Inter, Medium & Bold) - Para textos de apoio mínimos
     // ---------------------------------------------------------
     'caption/m': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.medium,
         fontSize: fontSizes.sm, // 12
         fontWeight: fontWeights.medium,
     },
     'caption/s': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.medium,
         fontSize: fontSizes.s, // 8
         fontWeight: fontWeights.medium,
     },
     'caption/s-bold': {
-        fontFamily: fontFamilies.body,
+        fontFamily: fontFamilyByWeight.body.bold,
         fontSize: fontSizes.s, // 8
         fontWeight: fontWeights.bold,
     },

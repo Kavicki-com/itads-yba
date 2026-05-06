@@ -1,9 +1,24 @@
 import React, { useState } from 'react';
-import { Platform, TextInput as RNTextInput, TextStyle, View } from 'react-native';
+import {
+    Platform,
+    TextInput as RNTextInput,
+    type TextInputProps as NativeTextInputProps,
+} from 'react-native';
 import styled from 'styled-components/native';
 import { Title } from '../Title';
 
-export interface TextInputProps {
+export interface TextInputProps extends Omit<
+    NativeTextInputProps,
+    | 'style'
+    | 'value'
+    | 'defaultValue'
+    | 'placeholder'
+    | 'onChangeText'
+    | 'editable'
+    | 'placeholderTextColor'
+    | 'onFocus'
+    | 'onBlur'
+> {
     /** Label rendered above the input */
     label?: string;
     /** Current value of the input */
@@ -22,6 +37,10 @@ export interface TextInputProps {
     description?: string;
     /** Icon to render inside the input on the right side */
     icon?: React.ReactNode;
+    /** Whether the text field can be edited without changing its visual enabled state */
+    editable?: boolean;
+    /** Placeholder color forwarded to the native input */
+    placeholderTextColor?: string;
     /** Used to explicitly manage focus from outside if needed */
     onFocus?: () => void;
     /** Used to explicitly manage blur from outside if needed */
@@ -54,6 +73,9 @@ const InputContainer = styled.View<{
     
     border-width: ${(props: any) => (props.$focused ? props.theme.borders.size.m : props.theme.borders.size.s)}px;
     
+    /* D5.58: default border é content.dark (#1f1f1f), não content.disable
+       (#7f7f7f). Figma export do AddAddress/AccountData mostra inputs
+       com border content.dark — antes parecia "cinza demais". */
     border-color: ${(props: any) => {
         if (props.$disabled) return props.theme.colors.content.disable;
         if (props.$error) return props.theme.colors.content.error;
@@ -70,7 +92,7 @@ const InputContainer = styled.View<{
 const StyledRNInput = styled(RNTextInput)`
     flex: 1;
     height: 100%;
-    font-family: ${(props: any) => props.theme.typography.families.body};
+    font-family: ${(props: any) => props.theme.typography.familyByWeight.body.regular};
     font-size: ${(props: any) => props.theme.typography.sizes.m}px;
     color: ${(props: any) => props.theme.colors.content.dark};
 `;
@@ -95,6 +117,8 @@ export const TextInput = ({
     error = false,
     description,
     icon,
+    editable = true,
+    placeholderTextColor = "#7f7f7f",
     onFocus,
     onBlur,
     ...rest
@@ -135,9 +159,9 @@ export const TextInput = ({
                     value={value}
                     defaultValue={defaultValue}
                     placeholder={placeholder}
-                    placeholderTextColor="#7f7f7f" // theme.colors.content.disable fallback equivalent
+                    placeholderTextColor={placeholderTextColor}
                     onChangeText={onChangeText}
-                    editable={!disabled}
+                    editable={editable && !disabled}
                     onFocus={handleFocus}
                     onBlur={handleBlur}
                     style={Platform.OS === 'web' ? { outlineStyle: 'none' } as any : {}}

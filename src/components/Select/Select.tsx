@@ -71,7 +71,7 @@ const SelectTrigger = styled.View<{
 
 const TriggerText = styled.Text<{ $hasValue: boolean, $disabled: boolean }>`
     flex: 1;
-    font-family: ${(props: any) => props.theme.typography.families.body};
+    font-family: ${(props: any) => props.theme.typography.familyByWeight.body.regular};
     font-size: ${(props: any) => props.theme.typography.sizes.m}px;
     color: ${(props: any) => {
         if (props.$disabled) return props.theme.colors.content.disable;
@@ -108,7 +108,7 @@ const OptionContainer = styled.View<{ $isFirst: boolean }>`
 `;
 
 const OptionText = styled.Text`
-    font-family: ${(props: any) => props.theme.typography.families.body};
+    font-family: ${(props: any) => props.theme.typography.familyByWeight.body.regular};
     font-size: ${(props: any) => props.theme.typography.sizes.m}px;
     color: ${(props: any) => props.theme.colors.content.dark};
 `;

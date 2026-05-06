@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Platform, Pressable, View } from 'react-native';
 import styled, { useTheme } from 'styled-components/native';
 import { Feather } from '@expo/vector-icons';
+import { SearchIcon } from '../Icons';
 import { TextInput, TextInputProps } from '../TextInput';
 
 export interface SearchInputProps extends Omit<TextInputProps, 'icon'> {
@@ -51,7 +52,7 @@ export const SearchInput = ({
         }
     };
 
-    const iconColor = disabled ? theme.colors.content.disable : theme.colors.content.dark;
+    const iconColor = theme.colors.content.disable;
 
     const renderIcon = () => {
         if (hasText) {
@@ -77,7 +78,7 @@ export const SearchInput = ({
         // Default Search Icon
         return (
             <View style={{ width: 24, height: 24, alignItems: 'center', justifyContent: 'center' }}>
-                <Feather name="search" size={16} color={iconColor} />
+                <SearchIcon color={iconColor} />
             </View>
         );
     };

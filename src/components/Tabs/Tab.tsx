@@ -38,7 +38,10 @@ const TabContainer = styled.View<{
 const TabText = styled.Text<{
     $state: 'default' | 'active' | 'disable';
 }>`
-    font-family: ${(props: any) => props.theme.typography.families.body};
+    font-family: ${(props: any) =>
+        props.$state === 'active'
+            ? props.theme.typography.familyByWeight.body.medium
+            : props.theme.typography.familyByWeight.body.regular};
     font-size: ${(props: any) => props.theme.typography.sizes.m}px;
     font-weight: ${(props: any) =>
         props.$state === 'active'

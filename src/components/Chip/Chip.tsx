@@ -41,7 +41,7 @@ const ChipText = styled.Text<{
     $state: 'default' | 'active' | 'disable';
     $variant: 'default' | 'filter';
 }>`
-    font-family: ${(props: any) => props.theme.typography.families.body};
+    font-family: ${(props: any) => props.theme.typography.familyByWeight.body.medium};
     font-size: ${(props: any) => props.theme.typography.sizes.sm}px; /* 12px */
     font-weight: ${(props: any) => props.theme.typography.weights.medium}; /* 500 */
     color: ${(props: any) => {

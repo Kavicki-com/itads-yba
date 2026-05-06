@@ -3,9 +3,11 @@ import { Pressable, StyleSheet, Text, View, type PressableProps, type TextStyle,
 import { borderRadius, borderSize } from '../../theme/borders';
 import { contentColors, surfaceColors } from '../../theme/colors';
 import { gap, padding } from '../../theme/spacing';
-import { textStyles } from '../../theme/textStyles';
+import { textStyles, type TextStyleVariant } from '../../theme/textStyles';
 
 export type HorizontalCardState = 'default' | 'active' | 'disable';
+export type HorizontalCardContentAlign = 'center' | 'top';
+export type HorizontalCardLayout = 'default' | 'market';
 
 export interface HorizontalCardProps extends Omit<PressableProps, 'children' | 'style'> {
     title?: string;
@@ -14,6 +16,13 @@ export interface HorizontalCardProps extends Omit<PressableProps, 'children' | '
     rightIcon?: React.ReactNode;
     state?: HorizontalCardState;
     style?: any;
+    titleVariant?: TextStyleVariant;
+    descriptionVariant?: TextStyleVariant;
+    titleNumberOfLines?: number;
+    descriptionNumberOfLines?: number;
+    contentAlign?: HorizontalCardContentAlign;
+    layout?: HorizontalCardLayout;
+    marketMinHeight?: number;
 }
 
 const styles = StyleSheet.create({
@@ -34,11 +43,8 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'flex-start',
     },
-    titleBase: {
-        ...textStyles['title/s'],
-    },
-    descriptionBase: {
-        ...textStyles['caption/m'],
+    textContainerTop: {
+        justifyContent: 'flex-start',
     },
     iconContainer: {
         padding: padding.xs,
@@ -54,10 +60,23 @@ export const HorizontalCard: React.FC<HorizontalCardProps> = ({
     rightIcon,
     state = 'default',
     style,
+    titleVariant = 'title/s',
+    descriptionVariant = 'caption/m',
+    titleNumberOfLines,
+    descriptionNumberOfLines,
+    contentAlign,
+    layout = 'default',
+    marketMinHeight,
     ...rest
 }) => {
     const isDisable = state === 'disable';
     const isActive = state === 'active';
+    const resolvedContentAlign = contentAlign ?? (layout === 'market' ? 'top' : 'center');
+    // Round 7: market layout (BuyerFeed Feiras cards) deve mostrar o título inteiro,
+    // sem reticências. Outros layouts (Settings menu, address rows) mantêm o clamp
+    // de 1 linha pra preservar a aparência compacta.
+    const resolvedTitleNumberOfLines =
+        titleNumberOfLines ?? (layout === 'market' ? undefined : 1);
 
     const dynamicStyles = useMemo(() => {
         let bg: string = surfaceColors.standard;
@@ -77,6 +96,17 @@ export const HorizontalCard: React.FC<HorizontalCardProps> = ({
             borderWidth,
         };
 
+        if (layout === 'market' && marketMinHeight !== undefined) {
+            containerStyle.minHeight = marketMinHeight;
+        }
+
+        // D5.57: market cards align children to top of card (Figma shows
+        // title sticking near the top, not vertical-center). Default
+        // remains 'center' for non-market layouts.
+        if (layout === 'market') {
+            containerStyle.alignItems = 'flex-start';
+        }
+
         if (!isActive && !isDisable) {
             containerStyle.shadowColor = '#1d1d1d';
             containerStyle.shadowOffset = { width: 0, height: 4 };
@@ -92,7 +122,7 @@ export const HorizontalCard: React.FC<HorizontalCardProps> = ({
             title: { color: textColor } as TextStyle,
             description: { color: textColor } as TextStyle,
         };
-    }, [isActive, isDisable]);
+    }, [isActive, isDisable, layout, marketMinHeight]);
 
     return (
         <Pressable
@@ -105,14 +135,26 @@ export const HorizontalCard: React.FC<HorizontalCardProps> = ({
                     {leftIcon}
                 </View>
             )}
-            <View style={styles.textContainer}>
+            <View
+                style={[
+                    styles.textContainer,
+                    resolvedContentAlign === 'top' ? styles.textContainerTop : undefined,
+                ]}
+                testID={rest.testID ? `${rest.testID}-content` : undefined}
+            >
                 {!!title && (
-                    <Text style={[styles.titleBase, dynamicStyles.title]} numberOfLines={1}>
+                    <Text
+                        style={[textStyles[titleVariant], dynamicStyles.title]}
+                        numberOfLines={resolvedTitleNumberOfLines}
+                    >
                         {title}
                     </Text>
                 )}
                 {!!description && (
-                    <Text style={[styles.descriptionBase, dynamicStyles.description]}>
+                    <Text
+                        style={[textStyles[descriptionVariant], dynamicStyles.description]}
+                        numberOfLines={descriptionNumberOfLines}
+                    >
                         {description}
                     </Text>
                 )}

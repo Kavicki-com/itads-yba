@@ -10,7 +10,7 @@ import { background, contentColors, surfaceColors } from './colors';
 import { primitiveColors, primitiveSize } from './primitives';
 import { gap, margin, padding } from './spacing';
 import { textStyles } from './textStyles';
-import { fontFamilies, fontSizes, fontWeights } from './typography';
+import { fontFamilies, fontFamilyByWeight, fontSizes, fontWeights } from './typography';
 
 export const theme = {
     colors: {
@@ -21,6 +21,7 @@ export const theme = {
     },
     typography: {
         families: fontFamilies,
+        familyByWeight: fontFamilyByWeight,
         weights: fontWeights,
         sizes: fontSizes,
         styles: textStyles,

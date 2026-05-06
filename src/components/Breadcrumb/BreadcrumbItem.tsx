@@ -21,7 +21,7 @@ const Container = styled.View`
 `;
 
 const LabelText = styled.Text<{ $state: 'default' | 'disable' }>`
-    font-family: ${(props: any) => props.theme.typography.families.body};
+    font-family: ${(props: any) => props.theme.typography.familyByWeight.body.regular};
     font-size: ${(props: any) => props.theme.typography.sizes.m}px;
     font-weight: ${(props: any) => props.theme.typography.weights.regular};
     color: ${(props: any) => 

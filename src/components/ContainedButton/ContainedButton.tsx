@@ -12,10 +12,12 @@ import { useTheme } from 'styled-components/native';
 import { Text } from '../Text';
 
 export type ButtonSize = 'small' | 'medium' | 'large';
+export type ButtonShape = 'rounded' | 'pill';
 
 export interface ContainedButtonProps extends Omit<PressableProps, 'children' | 'style'> {
-    label: string;
+    label?: string;
     size?: ButtonSize;
+    shape?: ButtonShape;
     iconLeft?: React.ReactNode;
     iconRight?: React.ReactNode;
     loading?: boolean;
@@ -25,6 +27,7 @@ export interface ContainedButtonProps extends Omit<PressableProps, 'children' | 
 export const ContainedButton: React.FC<ContainedButtonProps> = ({
     label,
     size = 'medium',
+    shape = 'rounded',
     iconLeft,
     iconRight,
     loading = false,
@@ -37,6 +40,7 @@ export const ContainedButton: React.FC<ContainedButtonProps> = ({
 
     // O botão fica inativo se estiver disabled OU loading
     const isInteractable = !disabled && !loading;
+    const hasLabel = typeof label === 'string' && label.length > 0;
 
     const styles = useMemo(() => {
         const getPadding = () => {
@@ -59,13 +63,16 @@ export const ContainedButton: React.FC<ContainedButtonProps> = ({
         };
 
         const paddingStyles = getPadding();
+        const borderRadius = shape === 'pill'
+            ? theme.borders.radius.pill
+            : theme.borders.radius.l;
 
         return StyleSheet.create({
             baseContainer: {
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderRadius: theme.borders.radius.l,
+                borderRadius,
                 gap: getGap(),
                 ...paddingStyles,
                 overflow: 'hidden', // Para garantir que o overlay não passe do border radius
@@ -97,7 +104,7 @@ export const ContainedButton: React.FC<ContainedButtonProps> = ({
                 backgroundColor: 'rgba(0, 0, 0, 0.15)',
             }
         });
-    }, [theme, size]);
+    }, [theme, size, shape]);
 
     const labelVariant = useMemo(() => {
         if (size === 'small') return 'label/s';
@@ -145,9 +152,11 @@ export const ContainedButton: React.FC<ContainedButtonProps> = ({
                     ) : (
                         <>
                             {renderIcon(iconLeft)}
-                            <Text variant={labelVariant} color={contentColor}>
-                                {label}
-                            </Text>
+                            {hasLabel && (
+                                <Text variant={labelVariant} color={contentColor}>
+                                    {label}
+                                </Text>
+                            )}
                             {renderIcon(iconRight)}
                         </>
                     )}

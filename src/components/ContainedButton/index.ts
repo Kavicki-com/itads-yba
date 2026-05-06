@@ -1,1 +1,6 @@
-export { ContainedButton, type ContainedButtonProps } from './ContainedButton';
+export {
+    ContainedButton,
+    type ButtonShape,
+    type ButtonSize,
+    type ContainedButtonProps,
+} from './ContainedButton';

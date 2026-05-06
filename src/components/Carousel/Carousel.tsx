@@ -5,27 +5,41 @@ import styled from 'styled-components/native';
 export interface CarouselProps {
     /** Up to 6 children components to be displayed in the carousel */
     children: React.ReactNode;
+    /** Horizontal spacing between carousel items. Defaults to the DS small gap. */
+    itemGap?: number;
+    /** Width of each carousel item wrapper. Defaults to 240px. */
+    itemWidth?: number;
+    /** Horizontal padding inside the scroll content. Defaults to the DS xs padding. */
+    contentPaddingHorizontal?: number;
     /** Optional style overrides for the scroll container */
     style?: any;
     /** ID for automated testing */
     testID?: string;
 }
 
-const StyledScrollView = styled.ScrollView.attrs((props: any) => ({
+type CarouselScrollProps = {
+    $contentPaddingHorizontal?: number;
+    $itemGap?: number;
+};
+
+const StyledScrollView = styled.ScrollView.attrs<CarouselScrollProps>((props) => ({
     contentContainerStyle: {
-        gap: props.theme.spacing.gap.s || 8,
-        paddingHorizontal: props.theme.spacing.padding.xs || 4,
+        gap: props.$itemGap ?? props.theme.spacing.gap.s ?? 8,
+        paddingHorizontal: props.$contentPaddingHorizontal ?? props.theme.spacing.padding.xs ?? 4,
         alignItems: 'flex-start', // Permite alturas diferentes se necessário, ou que cresçam conforme o conteúdo
     },
 }))`
 `;
 
-const ItemWrapper = styled.View`
-    width: 240px;
+const ItemWrapper = styled.View<{ $itemWidth: number }>`
+    width: ${({ $itemWidth }) => $itemWidth}px;
 `;
 
 export const Carousel: React.FC<CarouselProps> = ({
     children,
+    contentPaddingHorizontal,
+    itemGap,
+    itemWidth = 240,
     style,
     testID,
 }) => {
@@ -39,10 +53,12 @@ export const Carousel: React.FC<CarouselProps> = ({
                 showsHorizontalScrollIndicator={false}
                 decelerationRate="fast"
                 snapToAlignment="start"
-                snapToInterval={248} // 240 width + 8 gap
+                snapToInterval={itemWidth + (itemGap ?? 8)}
+                $contentPaddingHorizontal={contentPaddingHorizontal}
+                $itemGap={itemGap}
             >
                 {childArray.map((child, index) => (
-                    <ItemWrapper key={index}>
+                    <ItemWrapper key={index} $itemWidth={itemWidth}>
                         {child}
                     </ItemWrapper>
                 ))}
