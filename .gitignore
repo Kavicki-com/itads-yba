@@ -9,6 +9,9 @@ dist/
 web-build/
 expo-env.d.ts
 
+# Storybook build output (regenerable via `npm run build-storybook`)
+storybook-static/
+
 # Native
 .kotlin/
 *.orig.*

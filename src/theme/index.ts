@@ -13,10 +13,3 @@ export * from './textStyles'; // Added this line
 export { theme, type Theme } from './theme';
 export { ThemeProvider } from './ThemeProvider';
 export * from './typography';
-
-// Individual token modules for granular imports
-export { borderRadius, borderSize } from './borders';
-export { background, contentColors, surfaceColors } from './colors';
-export { primitiveColors, primitiveSize } from './primitives';
-export { gap, margin, padding } from './spacing';
-
