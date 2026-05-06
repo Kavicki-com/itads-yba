@@ -86,7 +86,12 @@ export const GhostButton: React.FC<GhostButtonProps> = ({
     const labelVariant = useMemo(() => {
         if (size === 'small') return 'label/s';
         if (size === 'large') return 'label/l';
-        return 'label/m';
+        // D5.82: medium GhostButtons render with body/m-bold (Inter Bold 14,
+        // weight 700) per Figma comp specs verified across "Ver Detalhes"
+        // (BuyerOrders OrderCard) and "Fechar" (PrivacyPolicy modal). Was
+        // label/m (Inter Medium 14, weight 500) which fell short of the
+        // bold weight Figma uses for these tertiary actions.
+        return 'body/m-bold';
     }, [size]);
 
     // Cor do conteúdo independe do estado de loading, só do disabled explícito
