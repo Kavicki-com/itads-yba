@@ -30,7 +30,7 @@ export const Default: Story = {
         expiry: '12/28',
         isFlipped: false,
     },
-    render: (args) => {
+    render: function CreditCardStory(args) {
         const [flipped, setFlipped] = useState(false);
 
         return (

@@ -71,7 +71,7 @@ export const Error: Story = {
 
 export const InteractiveFlow: Story = {
     args: {} as any,
-    render: () => {
+    render: function PaymentCardStory() {
         const [status, setStatus] = useState<PaymentStatus>('idle');
         const [type, setType] = useState<'pix' | 'credit-card'>('credit-card');
 

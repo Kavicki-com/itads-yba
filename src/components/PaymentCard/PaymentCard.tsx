@@ -80,6 +80,8 @@ export const PaymentCard: React.FC<PaymentCardProps> = ({
     errorMessage = 'Ocorreu um erro ao processar seu pagamento. Tente novamente.',
     successMessage = 'Seu pagamento foi confirmado. O feirante já está preparando seu pedido!',
 }) => {
+    const [flipped, setFlipped] = React.useState(false);
+
     if (status === 'processing') {
         return (
             <Container>
@@ -122,8 +124,6 @@ export const PaymentCard: React.FC<PaymentCardProps> = ({
             </Container>
         );
     }
-
-    const [flipped, setFlipped] = React.useState(false);
 
     // IDLE States
     return (

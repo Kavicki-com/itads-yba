@@ -55,7 +55,7 @@ export const AddedMode: Story = {
 
 export const ProductList: Story = {
     args: {} as any,
-    render: () => {
+    render: function ProductCardStory() {
         const [selected, setSelected] = useState<Record<string, boolean>>({ 'Cebola Roxa': true });
 
         const toggle = (name: string) => {

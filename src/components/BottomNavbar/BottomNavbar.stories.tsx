@@ -47,7 +47,7 @@ export const ReceiptSelected: Story = {
 };
 
 export const Interactive: Story = {
-    render: () => {
+    render: function BottomNavbarStory() {
         const [active, setActive] = useState<BottomTabType>('home');
         return (
             <BottomNavbar 

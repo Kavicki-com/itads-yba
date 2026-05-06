@@ -37,7 +37,7 @@ export const Default: Story = {
         children: 'Este é o conteúdo do accordion. Ele pode conter textos, imagens ou qualquer outro componente React Native. O design segue o padrão premium da biblioteca.',
         iconPosition: 'right',
     },
-    render: (args) => {
+    render: function AccordionStory(args) {
         const theme = useTheme();
 
         return (

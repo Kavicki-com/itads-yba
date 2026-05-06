@@ -43,7 +43,7 @@ export const Uploaded: Story = {
 };
 
 export const Interactive: Story = {
-    render: () => {
+    render: function ImageUploaderStory() {
         const [state, setState] = useState<'idle' | 'uploading' | 'uploaded'>('idle');
         const [images, setImages] = useState<string[]>([]);
 

@@ -62,7 +62,7 @@ export const Default: Story = {
         value: 'opt1',
         options: [], // required by TS
     },
-    render: ({ optionCount = 4, value: initialValue }) => {
+    render: function CardSelectorStory({ optionCount = 4, value: initialValue }) {
         const [currentValue, setCurrentValue] = useState<string | undefined>(initialValue);
 
         // Omitimos o ReactNode (ícones) porque o gerador de código fonte do Storybook 
