@@ -51,7 +51,6 @@ const Label = styled.Text<{ $status: StatusTagVariant }>`
     font-family: ${(props: any) => props.theme.typography.familyByWeight.body.medium || 'Inter_500Medium'};
     font-size: ${(props: any) => props.theme.typography.sizes.sm || 12}px;
     font-weight: ${(props: any) => props.theme.typography.weights.medium || 'medium'};
-    line-height: normal;
 
     ${({ $status, theme }: any) => {
         switch ($status) {

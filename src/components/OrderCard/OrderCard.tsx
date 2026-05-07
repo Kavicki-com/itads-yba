@@ -31,17 +31,20 @@ export interface OrderCardProps {
     onReject?: () => void;
     /** Callback to view order details */
     onViewDetails?: () => void;
+    /** Maximum width of the card. Defaults to `328px` (Figma spec).
+     * Pass `'100%'` to fill the parent container instead. */
+    maxWidth?: string | number;
     /** ID for automated testing */
     testID?: string;
 }
 
-const Container = styled.View`
+const Container = styled.View<{ $maxWidth: string }>`
     background-color: ${(props: any) => props.theme.colors.surface.standard};
     border-radius: ${(props: any) => props.theme.borders.radius.l}px;
     padding: ${(props: any) => props.theme.spacing.padding.m}px;
     gap: ${(props: any) => props.theme.spacing.gap.m}px;
     width: 100%;
-    max-width: 328px;
+    max-width: ${(props: any) => props.$maxWidth};
     elevation: 2;
     shadow-color: #000;
     shadow-offset: 0px 2px;
@@ -98,6 +101,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({
     onAccept,
     onReject,
     onViewDetails,
+    maxWidth = '328px',
     testID,
 }) => {
     // Map internal OrderStatus to StatusTagVariant
@@ -107,8 +111,10 @@ export const OrderCard: React.FC<OrderCardProps> = ({
         canceled: 'canceled',
     };
 
+    const resolvedMaxWidth = typeof maxWidth === 'number' ? `${maxWidth}px` : maxWidth;
+
     return (
-        <Container testID={testID}>
+        <Container $maxWidth={resolvedMaxWidth} testID={testID}>
             <Header>
                 <InfoGroup>
                     <Label>{orderId}</Label>

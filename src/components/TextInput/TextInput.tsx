@@ -45,6 +45,8 @@ export interface TextInputProps extends Omit<
     onFocus?: () => void;
     /** Used to explicitly manage blur from outside if needed */
     onBlur?: () => void;
+    /** Override the field background color (ignored when disabled/error) */
+    backgroundColor?: string;
 }
 
 const Container = styled.View`
@@ -57,6 +59,7 @@ const InputContainer = styled.View<{
     $disabled: boolean;
     $error: boolean;
     $hovered: boolean;
+    $backgroundColor?: string;
 }>`
     flex-direction: row;
     align-items: center;
@@ -64,10 +67,11 @@ const InputContainer = styled.View<{
     padding: 0 ${(props: any) => props.theme.spacing.padding.sm}px;
     height: 48px; /* Fixed height or padding to reach ~48px */
     border-radius: ${(props: any) => props.theme.borders.radius.m}px;
-    
+
     background-color: ${(props: any) => {
         if (props.$disabled) return 'transparent';
         if (props.$error) return props.theme.colors.surface.errorExtraLight;
+        if (props.$backgroundColor) return props.$backgroundColor;
         return props.theme.colors.surface.standard;
     }};
     
@@ -92,6 +96,7 @@ const InputContainer = styled.View<{
 const StyledRNInput = styled(RNTextInput)`
     flex: 1;
     height: 100%;
+    background-color: transparent;
     font-family: ${(props: any) => props.theme.typography.familyByWeight.body.regular};
     font-size: ${(props: any) => props.theme.typography.sizes.m}px;
     color: ${(props: any) => props.theme.colors.content.dark};
@@ -121,8 +126,10 @@ export const TextInput = ({
     placeholderTextColor = "#7f7f7f",
     onFocus,
     onBlur,
+    backgroundColor,
+    style: outerStyle,
     ...rest
-}: TextInputProps) => {
+}: TextInputProps & { style?: any }) => {
     const [isFocused, setIsFocused] = useState(false);
     const [isHovered, setIsHovered] = useState(false);
 
@@ -150,12 +157,15 @@ export const TextInput = ({
                 $disabled={disabled}
                 $error={error}
                 $hovered={isHovered}
+                $backgroundColor={backgroundColor}
+                style={backgroundColor && !disabled && !error ? { backgroundColor } : undefined}
                 {...((Platform.OS === 'web' ? {
                     onMouseEnter: () => setIsHovered(true),
                     onMouseLeave: () => setIsHovered(false),
                 } : {}) as any)}
             >
                 <StyledRNInput
+                    {...rest as any}
                     value={value}
                     defaultValue={defaultValue}
                     placeholder={placeholder}
@@ -164,8 +174,13 @@ export const TextInput = ({
                     editable={editable && !disabled}
                     onFocus={handleFocus}
                     onBlur={handleBlur}
-                    style={Platform.OS === 'web' ? { outlineStyle: 'none' } as any : {}}
-                    {...rest as any}
+                    underlineColorAndroid="transparent"
+                    style={[
+                        outerStyle,
+                        Platform.OS === 'web'
+                            ? { outlineStyle: 'none', backgroundColor: 'transparent' }
+                            : { backgroundColor: 'transparent' },
+                    ]}
                 />
                 {icon && <IconWrapper>{icon}</IconWrapper>}
             </InputContainer>

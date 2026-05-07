@@ -19,6 +19,12 @@ export { RadioGroup, type RadioGroupProps } from './RadioButton/RadioGroup';
 export { StatusTag, type StatusTagProps } from './StatusTag';
 export { Pagination, type PaginationProps } from './Pagination';
 export { ProgressBar, type ProgressBarProps } from './ProgressBar';
+export {
+    BarChartHorizontal,
+    type BarChartHorizontalItem,
+    type BarChartHorizontalProps,
+} from './BarChartHorizontal';
+export { FulfillmentDonut, type FulfillmentDonutProps } from './FulfillmentDonut';
 
 export { HorizontalCard, type HorizontalCardProps } from './HorizontalCard';
 export { CardSelector, type CardSelectorProps, type CardSelectorOption } from './CardSelector';

@@ -54,7 +54,7 @@ const ChipText = styled.Text<{
 }>`
     font-family: ${(props: any) => props.theme?.typography?.familyByWeight?.body?.medium || 'Inter_500Medium'};
     font-size: ${(props: any) => scaleToken(props.theme?.typography?.sizes?.sm || 12, props.$layoutScale)}px;
-    line-height: ${(props: any) => props.$textLineHeight === undefined ? 'normal' : `${scaleToken(props.$textLineHeight, props.$layoutScale)}px`};
+    ${(props: any) => props.$textLineHeight === undefined ? '' : `line-height: ${scaleToken(props.$textLineHeight, props.$layoutScale)}px;`}
     font-weight: ${(props: any) => props.theme?.typography?.weights?.medium || '500'};
     color: ${(props: any) => {
         if (props.$state === 'disable') return props.theme?.colors?.content?.disable || '#c4c4c4';
